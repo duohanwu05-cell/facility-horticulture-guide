@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2315803d'/><path d='M9 22c1-7 6-12 14-13-1 8-6 13-14 13z' fill='%23ffffff'/></svg>" />
   <title>《设施园艺学》全课程深度复习宝典（华中农业大学 33 集 · 教材级完整版）</title>
   <style>
     :root {
@@ -324,7 +325,7 @@
             <button id="expand-all-btn" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">全部展开</button>
           </div>
         </div>
-        <div id="chapter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="chapter-pills" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
       </div>
       <div id="chapters-container" class="space-y-3.5"></div>
     </section>
@@ -1767,22 +1768,22 @@
 
       svg.innerHTML = `
         <line x1="20" y1="${groundY}" x2="500" y2="${groundY}" stroke="var(--foreground)" stroke-width="1.5"/>
-        <text x="36" y="${groundY+18}" fill="var(--muted-foreground)" font-size="12">北(后墙)</text>
-        <text x="${frontX-18}" y="${groundY+18}" fill="var(--muted-foreground)" font-size="12">南(前底角)</text>
-        <rect x="${frontX+4}" y="${groundY}" width="18" height="22" fill="var(--secondary)" stroke="var(--border)"/>
-        <text x="${frontX+28}" y="${groundY+15}" fill="var(--muted-foreground)" font-size="12">防寒沟</text>
+        <text x="24" y="${groundY+18}" fill="var(--muted-foreground)" font-size="12">北(后墙)</text>
+        <text x="${frontX-68}" y="${groundY+18}" fill="var(--muted-foreground)" font-size="12">南(前底角)</text>
+        <rect x="${frontX+6}" y="${groundY}" width="16" height="20" fill="var(--secondary)" stroke="var(--border)"/>
+        <text x="${frontX+26}" y="${groundY+15}" fill="var(--muted-foreground)" font-size="12">防寒沟</text>
         <path d="M ${wallX} ${groundY} L ${wallX} ${backTopY} L ${ridgeX} ${ridgeY} Q ${ctrlX} ${ctrlY} ${frontX} ${groundY} Z" fill="var(--primary)" opacity="0.10"/>
         <rect x="${wallX-24}" y="${backTopY}" width="24" height="${backWallH}" fill="var(--secondary)" stroke="var(--foreground)" stroke-width="1.4"/>
         <text x="${wallX-12}" y="${groundY-backWallH/2+4}" text-anchor="middle" fill="var(--foreground)" font-size="12">墙</text>
         <line x1="${wallX-2}" y1="${backTopY}" x2="${ridgeX}" y2="${ridgeY}" stroke="var(--foreground)" stroke-width="3"/>
-        <text x="${(wallX+ridgeX)/2-14}" y="${(backTopY+ridgeY)/2-8}" fill="var(--foreground)" font-size="12">后坡β</text>
+        <text x="${(wallX+ridgeX)/2-24}" y="${Math.min(backTopY, ridgeY)-8}" fill="var(--foreground)" font-size="12">后坡β</text>
         <path d="M ${ridgeX} ${ridgeY} Q ${ctrlX} ${ctrlY} ${frontX} ${groundY}" fill="none" stroke="var(--primary)" stroke-width="3"/>
         <line x1="${ridgeX}" y1="${ridgeY}" x2="${frontX}" y2="${groundY}" stroke="var(--primary)" stroke-dasharray="4,4" stroke-width="1.2"/>
         <text x="${frontX-88}" y="${groundY-12}" fill="var(--primary)" font-size="12" font-weight="600">α≈${alpha.toFixed(1)}°</text>
         <line x1="${ridgeX}" y1="${ridgeY}" x2="${ridgeX}" y2="${groundY}" stroke="var(--muted-foreground)" stroke-dasharray="3,3"/>
         <text x="${ridgeX+6}" y="${ridgeY+heightPx*0.55}" fill="var(--muted-foreground)" font-size="12">H=${height.toFixed(1)}m</text>
-        <line x1="${wallX}" y1="${groundY+30}" x2="${frontX}" y2="${groundY+30}" stroke="var(--muted-foreground)" stroke-width="1.2"/>
-        <text x="${(wallX+frontX)/2}" y="${groundY+26}" text-anchor="middle" fill="var(--foreground)" font-size="12">跨度 L=${span.toFixed(1)}m</text>
+        <line x1="${wallX}" y1="${groundY+34}" x2="${frontX}" y2="${groundY+34}" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+        <text x="${(wallX+frontX)/2}" y="${groundY+30}" text-anchor="middle" fill="var(--foreground)" font-size="12">跨度 L=${span.toFixed(1)}m</text>
         <defs><marker id="sunArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="var(--warning)"/></marker></defs>
         <line x1="${rayStartX}" y1="${rayStartY}" x2="${rayTargetX}" y2="${rayTargetY}" stroke="var(--warning)" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#sunArrow)"/>
         <circle cx="${rayStartX}" cy="${rayStartY}" r="7" fill="var(--warning)"/>
